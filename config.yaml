@@ -1,0 +1,41 @@
+# Main configuration for the regression experiment
+
+experiment:
+  name: null               # Auto-generated if null (e.g., "20250908_1530_lstm")
+  save_dir: "experiments"  # Root directory to save experiment results
+  resume: false            # Not implemented yet, placeholder
+  seed: 42                 # Random seed for reproducibility
+
+model:
+  # --- General ---
+  model_type: 'transformer'       # Choose from 'lstm', 'cnn', 'transformer'
+  model_dim: 128           # Common dimension for feature vectors
+  dropout_rate: 0.1
+  output_dim: 1
+  
+  # --- Data Dimensions ---
+  timeseries_input_dim: 10
+  timeseries_seq_len: 50
+  tabular_input_dim: 15
+
+  # --- LSTM specific ---
+  lstm_hidden_dim: 128
+  lstm_n_layers: 2
+
+  # --- 1D CNN specific ---
+  cnn_out_channels: 64
+  cnn_kernel_size: 3
+
+  # --- Transformer specific ---
+  transformer_nhead: 4
+  transformer_n_layers: 2
+
+train:
+  num_epochs: 20
+  batch_size: 32
+  learning_rate: 0.001
+  device: "auto"           # "auto", "cuda", or "cpu"
+  dtype: "float32"         # "float32", "float16", "bfloat16"
+
+data:
+  path_dataset: "data/sample_data.pkl"       # Path to the dataset (if not using dummy data)
